@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Reasoning loop fix guard",
+    "description": "Keeps the dsh-llm-pi-ai reasoning-loop fix installed across DSH upgrades: checks the fix markers, re-applies the saved patch atomically when they are missing, verifies with the saved tests, and writes ~/DSH/muse-bridge/reasoning-fix-plugin-status.json. Local files only, no network access."
+  }
+}

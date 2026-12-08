@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Muse ターン通知",
+    "description": "セッションのターンが完了するたびに JSON ファイルを ~/DSH/muse-bridge/notifications へ書き出し、外部ウォッチャー (Muse) が cron のポーリングなしで反応できるようにします。Host 専用で、ネットワーク通信は行いません。"
+  }
+}

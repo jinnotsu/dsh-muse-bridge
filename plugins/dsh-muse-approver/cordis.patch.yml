@@ -1,0 +1,25 @@
+# dsh-muse-approver — portable row.
+#
+# No paths are hardcoded here: the plugin resolves everything from the
+# environment at load time, in this order (highest first):
+#
+#   1. a real environment variable
+#   2. a .env file ($DSH_ENV_FILE, else <plugin-dir>/.env, else <repo-root>/.env)
+#   3. an explicit `config:` block in this row (optional, see below)
+#   4. the built-in default
+#
+# The defaults reproduce the reference layout exactly, so a standard install
+# needs no config at all:
+#
+#   approvalsDir  $DSH_APPROVALS_DIR  -> $DSH_BRIDGE_HOME/approvals
+#   autoRoots     $DSH_AUTO_ROOTS     -> $HOME/projects/:/tmp/dsh-test
+#
+# Uncomment a key only to override a non-standard layout.
+- insert:
+    - id: dsh-muse-approver
+      name: "@local/dsh-muse-approver"
+      # config:
+      #   approvalsDir: /path/to/approvals
+      #   autoRoots:
+      #     - /path/to/projects/
+      #     - /tmp/dsh-test

@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-cancel-probe
+      name: '@local/dsh-cancel-probe'

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Muse turn notifier",
+    "description": "Writes one JSON file per completed session turn to ~/DSH/muse-bridge/notifications so an external watcher (Muse) can react without cron-style polling. Host-only, no network access."
+  }
+}

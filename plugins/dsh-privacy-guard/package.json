@@ -1,0 +1,30 @@
+{
+  "name": "@local/dsh-privacy-guard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Durable, fail-loud guard for the DSH 0.2.2-rc.5 privacy mechanisms: neutralizes dsh_session_log / dsh_plugin_packages / x-deepseek-harness-* identifiers at the request boundary, disables session-log and OTel session upload in the web profile, and keeps all of it alive across DSH upgrades",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./guard": "./guard.js"
+  },
+  "files": [
+    "index.js",
+    "env.js",
+    "guard.js",
+    "cordis.patch.yml",
+    "test/",
+    "proof/",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "proof": "node proof/functional-proof.mjs",
+    "verify": "node --test test/*.test.mjs && node proof/functional-proof.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

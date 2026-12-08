@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Python build artifacts
+__pycache__/
+
+# Logs
+*.log
+
+# Live token URL carriers — never commit
+last-url.txt
+
+# Operational session data
+notifications/
+approvals/
+questions/
+runs/
+session-registry.json
+claims/
+coordination-ledger.json
+*.lock
+# Machine-local state: `bridge_home` defaults to the script directory, so a
+# bare `gw.py status` writes these next to gw.py.
+last-state.json
+
+# Machine-local configuration. Ignored at every level (.env, plugins/x/.env,
+# ...) but the template stays tracked.
+.env
+.env.*
+!.env.example
+
+# setup.sh / .env backups
+*.bak-[0-9]*

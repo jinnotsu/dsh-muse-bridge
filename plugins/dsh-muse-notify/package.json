@@ -1,0 +1,28 @@
+{
+  "name": "@local/dsh-muse-notify",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Write one JSON notification per session ending (completed, cancelled, error, abnormal), atomically and with the bridge run id, report path, and closing line, so an external watcher (Muse) can react without cron-style polling",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "env.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node test/abnormal-paths.test.mjs && node test/schema-v2.test.mjs && node test/env.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

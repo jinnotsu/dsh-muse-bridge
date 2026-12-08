@@ -1,0 +1,26 @@
+# dsh-privacy-guard — portable row.
+#
+# No paths are hardcoded here: the plugin resolves everything from the
+# environment at load time, in this order (highest first):
+#
+#   1. a real environment variable
+#   2. a .env file ($DSH_ENV_FILE, else <plugin-dir>/.env, else <repo-root>/.env)
+#   3. an explicit `config:` block in this row (optional, see below)
+#   4. the built-in default
+#
+# The defaults reproduce the reference layout exactly, so a standard install
+# needs no config at all:
+#
+#   statusPath    $DSH_BRIDGE_HOME/privacy-fix-plugin-status.json
+#   profilePatch  $DSH_WEB_PROFILE_DIR/cordis.patch.yml
+#   installRoot   <node prefix>/…/dsh/node_modules/@deepseek-ai   (from $HOME)
+#
+# `installRoot` has no contract variable because it is the Node install prefix,
+# not a data directory. Override it in `config:` only for a non-standard prefix.
+- insert:
+    - id: dsh-privacy-guard
+      name: "@local/dsh-privacy-guard"
+      # config:
+      #   installRoot: /path/to/node_modules/@deepseek-ai
+      #   profilePatch: /path/to/profiles/web/cordis.patch.yml
+      #   statusPath: /path/to/privacy-fix-plugin-status.json

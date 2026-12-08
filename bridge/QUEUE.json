@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "note": "Machine-readable launch chain for PC-side DSH runs. chain_check.py reads the oldest entry whose state is QUEUED and prints one JSON verdict; it never launches. States: QUEUED, RUNNING, DONE, CANCELLED, SKIPPED. Order in this array is the chain order (oldest first). Fields: id, workdir, taskText | promptPath, preset, predecessorId, state, runId (filled in once launched), addedAt, updatedAt, note.",
+  "entries": [
+    {
+      "id": "notify-single-listing",
+      "workdir": "/home/jin/DSH",
+      "promptPath": "/home/jin/DSH/muse-bridge/runs/notify-single-listing-prompt.txt",
+      "preset": "auto",
+      "predecessorId": null,
+      "state": "DONE",
+      "runId": "gw-122618",
+      "addedAt": "2026-12-05T12:00:00+09:00",
+      "updatedAt": "2026-12-05T12:35:24+09:00",
+      "note": "Closed NOTIFY_SINGLE_LISTING_CLOSED_OK. Restart verified 12:43:47 by a restart test session (gw-034338), not by this run."
+    },
+    {
+      "id": "gw-SYSMONITORBOT",
+      "workdir": "/home/jin/projects/SysMonitorBot",
+      "promptPath": "/home/jin/DSH/muse-bridge/runs/sysmonitorbot-fix-prompt.txt",
+      "preset": "auto",
+      "predecessorId": "notify-single-listing",
+      "state": "DONE",
+      "runId": "gw-034947",
+      "addedAt": "2026-12-05T12:43:47+09:00",
+      "updatedAt": "2026-12-05T13:00:05+09:00",
+      "note": "Incident 1 subject: its predecessor closed at 12:35:24 and the restart was verified at 12:43:47, so this entry was launchable from 12:43:47 but no run started until an external nudge created the session at 12:49:51 (6m04s). Not launchable by chain_check.py retroactively: its predecessor is DONE and sessions were idle only until this entry's own session began. Closed SYSMONITORBOT_FIX_CLOSED_OK at 13:00:05; the deploy push is pending Jin's approval, which is an approval decision, not a queue entry."
+    }
+  ]
+}

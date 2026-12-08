@@ -1,0 +1,29 @@
+{
+  "name": "@local/dsh-muse-approver",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Answer DSH approval requests by Muse policy for Muse-delegated sessions: auto-approve in-scope project work, delegate everything else to the human, and log every decision for reporting",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "env.js",
+    "policy.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node test/policy.test.mjs && node test/env.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

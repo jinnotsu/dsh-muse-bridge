@@ -1,0 +1,28 @@
+# dsh-reasoning-loop-fix — portable row.
+#
+# No paths are hardcoded here: the plugin resolves everything from the
+# environment at load time, in this order (highest first):
+#
+#   1. a real environment variable
+#   2. a .env file ($DSH_ENV_FILE, else <plugin-dir>/.env, else <repo-root>/.env)
+#   3. an explicit `config:` block in this row (optional, see below)
+#   4. the built-in default
+#
+# The defaults reproduce the reference layout exactly, so a standard install
+# needs no config at all:
+#
+#   packageDir   <node prefix>/…/dsh/node_modules/@deepseek-ai/dsh-llm-pi-ai
+#   patchPath    $HOME/DSH/dsh-llm-pi-ai-reasoning-loop-fix.patch
+#   statusPath   $DSH_BRIDGE_HOME/reasoning-fix-plugin-status.json
+#   testPath     $HOME/DSH/dsh-llm-pi-ai-reasoning-loop.test.mjs
+#
+# `packageDir` has no contract variable because it is the Node install prefix,
+# not a data directory. Override it in `config:` only for a non-standard prefix.
+- insert:
+    - id: dsh-reasoning-loop-fix
+      name: "@local/dsh-reasoning-loop-fix"
+      # config:
+      #   packageDir: /path/to/node_modules/@deepseek-ai/dsh-llm-pi-ai
+      #   patchPath: /path/to/reasoning-loop-fix.patch
+      #   statusPath: /path/to/reasoning-fix-plugin-status.json
+      #   testPath: /path/to/reasoning-loop.test.mjs

@@ -1,0 +1,31 @@
+{
+  "name": "@local/dsh-reasoning-loop-fix",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Keeps the dsh-llm-pi-ai reasoning-loop fix alive across DSH upgrades: detects the fix markers, re-applies the saved patch atomically to the installed package, verifies with the saved tests, and writes a fail-safe status file",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./guard": "./guard.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "env.js",
+    "guard.js",
+    "cordis.patch.yml",
+    "assets/*.ts",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

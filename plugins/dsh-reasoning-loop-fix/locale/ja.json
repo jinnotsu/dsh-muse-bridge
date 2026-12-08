@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "推論ループ修正ガード",
+    "description": "DSH の更新後も dsh-llm-pi-ai の推論ループ修正を維持します。修正マーカーを確認し、欠けていれば保存済みパッチをアトミックに再適用し、保存済みテストで検証したうえで ~/DSH/muse-bridge/reasoning-fix-plugin-status.json を書き出します。ローカルファイルのみで、ネットワーク通信は行いません。"
+  }
+}

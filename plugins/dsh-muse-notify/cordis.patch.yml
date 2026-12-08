@@ -1,0 +1,23 @@
+# dsh-muse-notify — portable row.
+#
+# No paths are hardcoded here: the plugin resolves everything from the
+# environment at load time, in this order (highest first):
+#
+#   1. a real environment variable
+#   2. a .env file ($DSH_ENV_FILE, else <plugin-dir>/.env, else <repo-root>/.env)
+#   3. an explicit `config:` block in this row (optional, see below)
+#   4. the built-in default
+#
+# The defaults reproduce the reference layout exactly, so a standard install
+# needs no config at all:
+#
+#   notificationsDir  $DSH_NOTIFICATIONS_DIR  -> $DSH_BRIDGE_HOME/notifications
+#   registryPath      $DSH_REGISTRY_FILE      -> $DSH_BRIDGE_HOME/session-registry.json
+#
+# Uncomment a key only to override a non-standard layout.
+- insert:
+    - id: dsh-muse-notify
+      name: '@local/dsh-muse-notify'
+      # config:
+      #   notificationsDir: /path/to/notifications
+      #   registryPath: /path/to/session-registry.json
