@@ -47,11 +47,27 @@ is simply off.
 
 - `bridge/` — `gw.py` and helpers (config resolution, pending watcher,
   diagnostics). Command reference: [bridge/README.md](bridge/README.md)
-- `plugins/` — four local DSH plugins: `dsh-muse-approver`,
-  `dsh-muse-notify`, `dsh-reasoning-loop-fix`, `dsh-privacy-guard`
+- `plugins/` — four local DSH plugins, described below
 - `patches/` — the reasoning-loop fix for `dsh-llm-pi-ai`, re-applied
   by its plugin after DSH upgrades
 - `ops/` — start/restart/stop scripts for the Windows + WSL host
+
+## Plugins
+
+- `dsh-muse-approver` — answers approval prompts for delegated
+  sessions by policy: reads and in-project writes go through, things
+  like `git push`, deletions, and credential paths wait for a human.
+  Every decision is logged as JSON.
+- `dsh-muse-notify` — writes one JSON file per finished turn with the
+  run id, report path, and closing line, so completion can be noticed
+  without polling. Cancelled and error endings are included.
+- `dsh-reasoning-loop-fix` — re-applies the patch in `patches/` after
+  DSH upgrades overwrite it. The patch stops unsigned reasoning from
+  being replayed as text, which caused loop degeneration with the
+  model/provider combination used here.
+- `dsh-privacy-guard` — turns off the session log, plugin-package
+  reporting, and identity headers in the web profile, and keeps them
+  off across restarts.
 
 ## Setup
 
